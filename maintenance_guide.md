@@ -9,7 +9,7 @@ Welcome to the Santa Cruz Randonneurs website! This guide is designed for **begi
 
 ## 🗺️ How the Site Works (Architecture)
 
-This website is a **Static Website**. Unlike systems like WordPress or Drupal, there is no database. Instead, the site consists of plain text files (HTML, CSS, Markdown) that are compiled together into a finished set of web pages, which are then hosted on a super-fast, free Cloudflare hosting account.
+This website is a **Static Website**. Unlike systems like WordPress or Drupal, there is no database. Instead, the site consists of plain text files (HTML, CSS, Markdown) that are compiled together into a finished set of web pages, which are then served by a static hosting provider (initially a free Cloudflare Pages account, though any static host such as Netlify, GitHub Pages, or Vercel works the same way).
 
 ### Visual Deployment Workflow
 
@@ -128,7 +128,7 @@ Once you are happy with your local previews, push them live to the internet:
    ```powershell
    git push origin main
    ```
-*That's it! Cloudflare will automatically detect your push, compile your website, and publish it to the web in under 10 seconds.*
+*That's it! Cloudflare Pages (or whichever connected static host you use—such as Netlify, Vercel, or GitHub Pages) will automatically detect your push, compile your website, and publish it to the web in seconds.*
 
 ---
 
@@ -149,10 +149,10 @@ Once you are happy with your local previews, push them live to the internet:
    ```
 4. Save the file and follow **Task 2** to deploy!
 
-### 2. Activating the Contact Form Email Address
+### 2. Activating or Updating the Contact Form Email Address
 1. Go to [web3forms.com](https://web3forms.com/) and enter your club email to retrieve a free access key.
 2. Open `src/contact/index.html` in a text editor.
-3. Locate line 10 and replace `YOUR_ACCESS_KEY_HERE` with your key:
+3. Locate the hidden `access_key` input near line 10 (`<input type="hidden" name="access_key" value="...">`) and replace its existing `value` with your new key:
    ```html
    <input type="hidden" name="access_key" value="a1b2c3d4-e5f6-7a8b-9c0d-e1f2a3b4c5d6">
    ```
